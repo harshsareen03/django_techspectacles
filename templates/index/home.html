@@ -8,6 +8,13 @@
 {% block content %} 
 <h1>Home Page</h1>
 <p>Welcome to the home page of our website.</p>
+<h2>Product List</h2>
+<ul>
+    {% for product in products %}
+        <li>{{ product.name }}: {{ product.description }}</li>
+    {% empty %}
+        <li>No products available.</li>
+    {% endfor %}
 
 <img src="{% static 'images/download.png' %}" alt="">
 
